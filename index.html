@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="hu" data-theme="oak">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pontszámláló</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Tabler Icons inline sprite (24x24, stroke-width 2) -->
+  <svg class="icon-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-plus" viewBox="0 0 24 24">
+      <path d="M12 5v14M5 12h14"/>
+    </symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24">
+      <path d="M5 12h14"/>
+    </symbol>
+    <symbol id="i-user-plus" viewBox="0 0 24 24">
+      <path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0"/>
+      <path d="M16 19h6"/>
+      <path d="M19 16v6"/>
+      <path d="M6 21v-2a4 4 0 0 1 4 -4h4"/>
+    </symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24">
+      <path d="M4 7h16"/>
+      <path d="M10 11v6"/>
+      <path d="M14 11v6"/>
+      <path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12"/>
+      <path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3"/>
+    </symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4"/>
+      <path d="M13.5 6.5l4 4"/>
+    </symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24">
+      <path d="M12 21a9 9 0 0 1 0 -18c4.97 0 9 3.582 9 8c0 1.06 -.474 2.078 -1.318 2.828c-.844 .75 -1.989 1.172 -3.182 1.172h-2.5a2 2 0 0 0 -1 3.75a1.3 1.3 0 0 1 -1 2.25"/>
+      <path d="M8.5 10.5m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/>
+      <path d="M12.5 7.5m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/>
+      <path d="M16.5 10.5m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/>
+    </symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24">
+      <path d="M8 21h8"/>
+      <path d="M12 17v4"/>
+      <path d="M7 4h10"/>
+      <path d="M17 4v8a5 5 0 0 1 -10 0v-8"/>
+      <path d="M5 9m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/>
+      <path d="M19 9m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/>
+    </symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24">
+      <path d="M9 14l-4 -4l4 -4"/>
+      <path d="M5 10h11a4 4 0 1 1 0 8h-1"/>
+    </symbol>
+    <symbol id="i-rotate" viewBox="0 0 24 24">
+      <path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4"/>
+      <path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4"/>
+    </symbol>
+    <symbol id="i-arrows-sort" viewBox="0 0 24 24">
+      <path d="M3 9l4 -4l4 4m-4 -4v14"/>
+      <path d="M21 15l-4 4l-4 -4m4 4v-14"/>
+    </symbol>
+    <symbol id="i-history" viewBox="0 0 24 24">
+      <path d="M12 8v4l2 2"/>
+      <path d="M3.05 11a9 9 0 1 1 .5 4m-.5 5v-5h5"/>
+    </symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24">
+      <path d="M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/>
+      <path d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7"/>
+    </symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24">
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="M5 12l5 5l10 -10"/>
+    </symbol>
+    <symbol id="i-x" viewBox="0 0 24 24">
+      <path d="M18 6l-12 12"/>
+      <path d="M6 6l12 12"/>
+    </symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24">
+      <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/>
+      <path d="M12 8v4"/>
+      <path d="M12 16h.01"/>
+    </symbol>
+    <symbol id="i-device-floppy" viewBox="0 0 24 24">
+      <path d="M6 4h10l4 4v10a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2"/>
+      <path d="M12 14m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/>
+      <path d="M14 4l0 4l-6 0l0 -4"/>
+    </symbol>
+    <symbol id="i-download" viewBox="0 0 24 24">
+      <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2"/>
+      <path d="M7 11l5 5l5 -5"/>
+      <path d="M12 4l0 12"/>
+    </symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24">
+      <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2"/>
+      <path d="M7 9l5 -5l5 5"/>
+      <path d="M12 4l0 12"/>
+    </symbol>
+  </svg>
+
+  <div class="tabletop">
+    <main class="wood-board" aria-label="Fa pontszámláló tábla">
+      <!-- Corner wood-inlay brass pins (decorative) -->
+      <span class="board-pin board-pin-tl" aria-hidden="true"></span>
+      <span class="board-pin board-pin-tr" aria-hidden="true"></span>
+      <span class="board-pin board-pin-bl" aria-hidden="true"></span>
+      <span class="board-pin board-pin-br" aria-hidden="true"></span>
+
+      <header class="board-header">
+        <div class="board-title-group">
+          <div class="title-row">
+            <h1 class="board-title">Pontszámláló</h1>
+            <span class="player-count-badge" id="playerCountBadge" aria-live="polite">2 játékos</span>
+          </div>
+          <div class="leader-strip" id="leaderStrip" aria-live="polite"></div>
+        </div>
+
+        <div class="board-actions" role="toolbar" aria-label="Tábla műveletek">
+          <button type="button" class="btn btn-primary" id="addPlayerBtn">
+            <svg class="icon" aria-hidden="true"><use href="#i-user-plus"/></svg>
+            <span>Új játékos</span>
+          </button>
+
+          <div class="secondary-actions">
+            <button type="button" class="btn btn-wood" id="undoBtn" disabled title="Utolsó lépés visszavonása (Ctrl+Z)" aria-label="Utolsó lépés visszavonása">
+              <svg class="icon" aria-hidden="true"><use href="#i-undo"/></svg>
+              <span class="btn-label">Vissza</span>
+            </button>
+
+            <button type="button" class="btn btn-wood" id="sortBtn" aria-pressed="false" title="Rendezés pontszám szerint">
+              <svg class="icon" aria-hidden="true"><use href="#i-arrows-sort"/></svg>
+              <span class="btn-label">Rangsor</span>
+            </button>
+
+            <button type="button" class="btn btn-wood" id="historyToggleBtn" aria-expanded="false" aria-controls="historyDrawer" title="Pontozási előzmények">
+              <svg class="icon" aria-hidden="true"><use href="#i-history"/></svg>
+              <span class="btn-label">Napló</span>
+            </button>
+
+            <button type="button" class="btn btn-wood" id="resetScoresBtn" disabled title="Minden pont nullázása">
+              <svg class="icon" aria-hidden="true"><use href="#i-rotate"/></svg>
+              <span class="btn-label">Nullázás</span>
+            </button>
+
+            <button type="button" class="btn btn-wood btn-icon-only" id="themeToggleBtn" aria-label="Sötét diófa háttérre váltás" title="Fa típus váltása (Tölgy / Dió)">
+              <svg class="icon" id="themeIcon" aria-hidden="true"><use href="#i-moon"/></svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Collapsible history drawer -->
+      <section class="history-collapse" id="historyDrawer" aria-label="Pontozási napló">
+        <div class="history-collapse-inner">
+          <div class="history-panel">
+            <div class="history-header">
+              <h2 class="history-title">Legutóbbi lépések</h2>
+              <button type="button" class="btn-link" id="clearHistoryBtn">Napló törlése</button>
+            </div>
+            <ul class="history-list" id="historyList"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main wood recessed tray with player plaques -->
+      <section class="board-tray" aria-label="Játékosok pontszámai">
+        <div class="players-grid" id="playersGrid"></div>
+
+        <div class="empty-board" id="emptyBoard" hidden>
+          <p class="empty-title">Még nincs játékos a táblán</p>
+          <p class="empty-desc">Adj hozzá legalább egy játékost a pontok számolásához. Minden új játékos saját színt kap.</p>
+          <button type="button" class="btn btn-primary" id="emptyAddBtn">
+            <svg class="icon" aria-hidden="true"><use href="#i-user-plus"/></svg>
+            <span>Első játékos hozzáadása</span>
+          </button>
+        </div>
+      </section>
+
+      <footer class="board-footer">
+        <div class="footer-left">
+          <span class="save-status" id="saveStatus" aria-live="polite">
+            <svg class="icon" id="saveStatusIcon" aria-hidden="true"><use href="#i-device-floppy"/></svg>
+            <span id="saveStatusText">Automatikusan mentve ezen az eszközön</span>
+          </span>
+          <p class="board-hint">Tipp: kattints bármelyik pontszámra a közvetlen beíráshoz, vagy a névre az átnevezéshez.</p>
+        </div>
+
+        <div class="footer-storage-actions" role="group" aria-label="Helyi mentés kezelése">
+          <button type="button" class="btn btn-wood btn-compact" id="exportBtn" title="Állás mentése JSON fájlba">
+            <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+            <span>Mentés fájlba</span>
+          </button>
+          <button type="button" class="btn btn-wood btn-compact" id="importBtn" title="Mentett JSON fájl betöltése">
+            <svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg>
+            <span>Betöltés</span>
+          </button>
+          <input type="file" id="importFileInput" accept="application/json,.json" hidden>
+          <button type="button" class="btn btn-wood btn-compact" id="factoryResetBtn" title="Eszközön mentett adatok visszaállítása 2 alap játékosra">
+            <svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg>
+            <span>Alaphelyzet</span>
+          </button>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Reset scores confirmation modal -->
+  <dialog class="wood-dialog" id="resetDialog" aria-labelledby="resetDialogTitle" aria-describedby="resetDialogDesc">
+    <div class="dialog-body">
+      <h2 class="dialog-title" id="resetDialogTitle">Minden pont nullázása?</h2>
+      <p class="dialog-desc" id="resetDialogDesc">A játékosok neve és színe megmarad, de minden pontszám 0-ra áll vissza. A művelet visszavonható.</p>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-secondary" id="cancelResetBtn">Mégse</button>
+        <button type="button" class="btn btn-danger" id="confirmResetBtn">Pontok nullázása</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Factory reset confirmation modal -->
+  <dialog class="wood-dialog" id="factoryResetDialog" aria-labelledby="factoryResetTitle" aria-describedby="factoryResetDesc">
+    <div class="dialog-body">
+      <h2 class="dialog-title" id="factoryResetTitle">Eszköz mentésének törlése?</h2>
+      <p class="dialog-desc" id="factoryResetDesc">A tábla visszaáll a 2 alapértelmezett játékosra, és a napló törlődik ezen az eszközön. A művelet a Vissza gombbal visszavonható.</p>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-secondary" id="cancelFactoryResetBtn">Mégse</button>
+        <button type="button" class="btn btn-danger" id="confirmFactoryResetBtn">Alaphelyzetbe állítás</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Toast notifications -->
+  <div class="toast-region" id="toastRegion" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
